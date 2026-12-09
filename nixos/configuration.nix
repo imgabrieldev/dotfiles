@@ -146,6 +146,7 @@
     wofi # launcher (Super+D)
     waybar # top bar
     mako # notifications
+    libnotify # notify-send, used by the wallpaper scripts
     hyprpaper # wallpaper
     hyprpolkitagent # password dialogs (1Password needs one)
     grim # screenshot
