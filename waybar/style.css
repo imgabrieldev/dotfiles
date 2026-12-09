@@ -19,7 +19,17 @@ window#waybar {
 }
 #window {
   margin-left: 14px;
-  color: #a6adc8;
+  padding: 2px 12px;
+  border-radius: 8px;
+  background: #313244;
+  color: #cdd6f4;
+}
+
+/* No pill when there is no focused window, otherwise an empty box shows up */
+#window.empty {
+  background: transparent;
+  padding: 0;
+  margin: 0;
 }
 #clock, #battery, #network, #pulseaudio, #backlight, #idle_inhibitor, #tray {
   padding: 0 10px;
