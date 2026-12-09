@@ -58,3 +58,21 @@ lives at `~/.tmux.conf` rather than under `~/.config/tmux/` because its own
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 # then inside tmux: F10 + I
 ```
+
+## wallpapers
+
+Stored at exactly **1920 px wide** (the panel's resolution). hyprpaper with
+`fit_mode = cover` only crops when the width already matches, and cropping
+costs nothing; any other width makes it rescale the image at draw time, which
+visibly softens it. Height may be larger than 1080 -- that is cropped, not
+scaled.
+
+Adding one:
+
+```sh
+magick input.jpg -resize '1920x1080^' -quality 92 -strip ~/dotfiles/wallpapers/name.jpg
+# if the result is wider than 1920, crop instead of letting hyprpaper scale:
+magick name.jpg -gravity center -crop 1920x1080+0+0 +repage -quality 96 -strip name.jpg
+```
+
+The picker scans the directory, so there is no list to update.
