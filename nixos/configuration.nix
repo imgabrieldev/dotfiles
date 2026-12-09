@@ -284,8 +284,10 @@
     # that file lands read-only in /nix/store, which breaks saving from the
     # web UI. The encoder therefore lives in ~/.config/sunshine/sunshine.conf:
     #     encoder = vaapi
-    #     adapter_name = /dev/dri/renderD129
-    # VAAPI is mandatory: Vulkan encode segfaults on this Vega 10.
+    #     adapter_name = /dev/dri/by-path/pci-0000:05:00.0-render
+    # VAAPI is mandatory: Vulkan encode segfaults on this Vega 10. The adapter
+    # must be addressed by PCI path, not as renderD12x: those numbers are
+    # assigned at boot and can swap between the iGPU and the dGPU.
   };
 
   # Hyprland alongside GNOME (both appear on the GDM screen).
