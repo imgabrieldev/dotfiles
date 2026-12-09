@@ -1,0 +1,27 @@
+* {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+}
+window#waybar {
+  background: rgba(30, 30, 46, 0.92);
+  color: #cdd6f4;
+}
+#workspaces button {
+  padding: 0 10px;
+  color: #6c7086;
+  background: transparent;
+}
+#workspaces button.active {
+  color: #89b4fa;
+  border-bottom: 2px solid #89b4fa;
+}
+#clock, #battery, #network, #pulseaudio, #backlight, #idle_inhibitor, #tray {
+  padding: 0 10px;
+}
+#idle_inhibitor.activated {
+  color: #f9e2af;
+}
+#battery.warning  { color: #fab387; }
+#battery.critical { color: #f38ba8; }

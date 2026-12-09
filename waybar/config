@@ -1,0 +1,48 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["idle_inhibitor", "pulseaudio", "backlight", "battery", "network", "tray"],
+
+  "hyprland/workspaces": { "format": "{id}" },
+  "hyprland/window": { "max-length": 50 },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%d/%m/%Y %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "☕", "deactivated": "○" },
+    "tooltip-format-activated": "Coffee ON - the screen stays awake",
+    "tooltip-format-deactivated": "Coffee off"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "muted",
+    "format-icons": { "default": ["vol", "vol", "vol"] },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "backlight": { "format": "light {percent}%" },
+
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "bat {capacity}%",
+    "format-charging": "charging {capacity}%"
+  },
+
+  "network": {
+    "format-wifi": "{essid} {signalStrength}%",
+    "format-ethernet": "eth",
+    "format-disconnected": "offline",
+    "tooltip-format": "{ipaddr}"
+  },
+
+  "tray": { "spacing": 8 }
+}

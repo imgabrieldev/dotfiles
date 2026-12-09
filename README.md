@@ -9,6 +9,8 @@ Every machine's configuration in one place.
 | `tmux/`  | `~/.tmux.conf`    | symlink                                |
 | `hypr/`  | `~/.config/hypr`  | symlink (Hyprland, nitro5)             |
 | `kitty/` | `~/.config/kitty` | symlink                                |
+| `waybar/`| `~/.config/waybar`| symlink (bar, started by hypr)         |
+| `mako/`  | `~/.config/mako`  | symlink (notification daemon)          |
 
 ## Setting up a new machine
 
@@ -19,6 +21,8 @@ ln -s ~/dotfiles/nvim ~/.config/nvim
 ln -s ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
 ln -s ~/dotfiles/hypr ~/.config/hypr
 ln -s ~/dotfiles/kitty ~/.config/kitty
+ln -s ~/dotfiles/waybar ~/.config/waybar
+ln -s ~/dotfiles/mako ~/.config/mako
 
 sudo mv /etc/nixos /etc/nixos.pre-dotfiles
 sudo ln -s /home/gabe/dotfiles/nixos /etc/nixos
