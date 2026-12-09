@@ -217,14 +217,19 @@
     HandleLidSwitchDocked = "ignore";
   };
 
+  # SSH reachable over the tailnet only: port 22 is never opened on a local
+  # or untrusted network, and identity comes from Tailscale SSH instead of a
+  # password. ~/.ssh/authorized_keys is still empty, so password auth is the
+  # only fallback -- which is exactly why the firewall stays closed.
   services.openssh = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     settings = {
       PermitRootLogin = "no";
       PasswordAuthentication = true; # TODO: false once a key is in ~/.ssh/authorized_keys
     };
   };
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 22 ];
 
   nix.gc = {
     automatic = true;
