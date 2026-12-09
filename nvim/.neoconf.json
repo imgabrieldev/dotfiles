@@ -6,7 +6,7 @@
     }
   },
   "neoconf": {
-    "plugins": {
+    "extensions": {
       "lua_ls": {
         "enabled": true
       }

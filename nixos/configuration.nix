@@ -124,6 +124,9 @@
 
     nodejs # several LazyVim LSPs and tools run on node
 
+    lazygit # <leader>gg
+    shfmt # conform formatter for shell
+
     # --- Kubernetes: client for the m93 cluster, over the tailnet ---
     # The apiserver is https://m93:6443; ~/.kube/config comes from
     # /etc/rancher/k3s/k3s.yaml on m93 with the server address rewritten.
