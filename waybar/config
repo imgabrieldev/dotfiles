@@ -6,7 +6,10 @@
   "modules-center": ["clock"],
   "modules-right": ["idle_inhibitor", "pulseaudio", "backlight", "battery", "network", "tray"],
 
-  "hyprland/workspaces": { "format": "{id}" },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "persistent-workspaces": { "*": 10 }
+  },
   "hyprland/window": { "max-length": 50 },
 
   "clock": {
