@@ -10,6 +10,10 @@ set -euo pipefail
 #
 # Videos go through mpvpaper, which hyprpaper cannot play at all.
 
+# pkill -x does not work here: NixOS runs these as .<name>-wrapped, so the
+# process name never matches. pidof resolves the wrapper and finds them.
+stop() { local p; p="$(pidof "$1" 2>/dev/null || true)"; [[ -n "$p" ]] && kill $p || true; }
+
 STATE="$HOME/.cache/hypr/current-wallpaper"
 GENERATED="$HOME/.cache/hypr/hyprpaper.conf"
 DEFAULT="$HOME/.config/hypr/hyprpaper.conf"
@@ -20,15 +24,15 @@ wall=""
 
 case "${wall,,}" in
 *.mp4 | *.webm | *.mkv)
-    pkill -x hyprpaper 2>/dev/null || true
-    pkill -x mpvpaper 2>/dev/null || true
+    stop hyprpaper
+    stop mpvpaper
     # hwdec keeps the decoding on the iGPU; without it this pins a CPU core
     # for as long as the session lasts.
     exec mpvpaper -f -o "--loop-file=inf --no-audio --hwdec=auto-safe" '*' "$wall"
     ;;
 esac
 
-pkill -x mpvpaper 2>/dev/null || true
+stop mpvpaper
 
 conf="$DEFAULT"
 if [[ -n "$wall" ]]; then
@@ -37,5 +41,5 @@ if [[ -n "$wall" ]]; then
     conf="$GENERATED"
 fi
 
-pkill -x hyprpaper 2>/dev/null || true
+stop hyprpaper
 exec hyprpaper -c "$conf"

@@ -49,17 +49,25 @@ window#waybar {
   padding: 0 2px;
 }
 
+/* Three states: empty, occupied, focused. Order matters -- GTK resolves
+   equal specificity by source order, so .active has to come last. */
 #workspaces button {
   padding: 0 8px;
   margin: 4px 2px;
   border-radius: 8px;
+  color: @text;
+  background: alpha(@surface0, 0.75);
+}
+
+/* Persistent workspace with nothing open in it. */
+#workspaces button.empty {
   color: @overlay;
   background: transparent;
 }
 
 #workspaces button:hover {
   color: @text;
-  background: alpha(@surface0, 0.8);
+  background: alpha(@surface2, 0.9);
 }
 
 /* Filled pill reads better than an underline once the bar is floating. */
