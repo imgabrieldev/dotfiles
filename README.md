@@ -7,6 +7,8 @@ Every machine's configuration in one place.
 | `nvim/`  | `~/.config/nvim`  | symlink                                |
 | `nixos/` | `/etc/nixos`      | symlink (nitro5, NixOS with a flake)   |
 | `tmux/`  | `~/.tmux.conf`    | symlink                                |
+| `hypr/`  | `~/.config/hypr`  | symlink (Hyprland, nitro5)             |
+| `kitty/` | `~/.config/kitty` | symlink                                |
 
 ## Setting up a new machine
 
@@ -15,6 +17,8 @@ git clone git@github.com:imgabrieldev/dotfiles.git ~/dotfiles
 
 ln -s ~/dotfiles/nvim ~/.config/nvim
 ln -s ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
+ln -s ~/dotfiles/hypr ~/.config/hypr
+ln -s ~/dotfiles/kitty ~/.config/kitty
 
 sudo mv /etc/nixos /etc/nixos.pre-dotfiles
 sudo ln -s /home/gabe/dotfiles/nixos /etc/nixos

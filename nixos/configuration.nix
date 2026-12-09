@@ -153,6 +153,14 @@
     wl-clipboard # wl-copy / wl-paste
     brightnessctl # brightness keys
     playerctl # media keys
+    socat # hypr/scripts/monitor-watch.sh reads the Hyprland event socket
+  ];
+
+  # kitty.conf and the LazyVim status line ask for JetBrainsMono Nerd Font.
+  # Fonts must go through `fonts.packages` -- fontconfig does not pick up a
+  # font dropped into systemPackages.
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
   ];
 
   # kubectl shortcuts (m93 cluster; kubeconfig in ~/.kube/config).
