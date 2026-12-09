@@ -75,6 +75,21 @@
   # (hardware.graphics.enable32Bit) that Proton requires.
   programs.steam = {
     enable = true;
+
+    # steamwebhelper is Chromium, and it takes the first DRM device it finds.
+    # Here that is card0 = the NVIDIA dGPU, which has no display output and is
+    # only meant for on-demand offload: GLX then fails to create a dri3 screen
+    # and the helper segfaults inside libnvidia-glcore, taking the whole Steam
+    # window down with it. Pinning GLX to mesa keeps the UI on the AMD iGPU.
+    #
+    # `nvidia-offload` exports __GLX_VENDOR_LIBRARY_NAME=nvidia itself, so
+    # games launched through it still reach the dGPU. If the helper ever
+    # crashes again, EGL is the other half to pin -- 10_nvidia.json outranks
+    # 50_mesa.json, so EGL also prefers NVIDIA by default.
+    package = pkgs.steam.override {
+      extraEnv.__GLX_VENDOR_LIBRARY_NAME = "mesa";
+    };
+
     # Streaming goes through Sunshine/Moonlight, so no ports for Remote Play.
     remotePlay.openFirewall = false;
     dedicatedServer.openFirewall = false;
