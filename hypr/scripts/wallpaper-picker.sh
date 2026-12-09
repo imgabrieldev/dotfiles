@@ -32,7 +32,19 @@ done
 choice=$(printf "%s" "$menu" | wofi --dmenu --conf "$WOFI_CONF" --allow-images || true)
 [[ -z "$choice" ]] && exit 0
 
+# wofi hands back the whole menu line, so strip the img: prefix and the
+# :text: label. Some versions return only the label, hence the lookup below.
 selected="${choice#img:}"
+selected="${selected%%:text:*}"
+
+if [[ ! -f "$selected" ]]; then
+    for f in "${files[@]}"; do
+        if [[ "$(basename "$f")" == "$choice" ]]; then
+            selected="$f"
+            break
+        fi
+    done
+fi
 [[ ! -f "$selected" ]] && { notify -u critical "wallpaper" "invalid file: $selected"; exit 1; }
 
 echo "$selected" > "$STATE"
