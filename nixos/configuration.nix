@@ -147,7 +147,8 @@
     waybar # top bar
     mako # notifications
     libnotify # notify-send, used by the wallpaper scripts
-    hyprpaper # wallpaper
+    hyprpaper # image wallpapers
+    mpvpaper # video wallpapers, which hyprpaper cannot play
     hyprpolkitagent # password dialogs (1Password needs one)
     grim # screenshot
     slurp # area selection
