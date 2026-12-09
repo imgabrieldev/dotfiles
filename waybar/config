@@ -10,37 +10,42 @@
   "hyprland/window": { "max-length": 50 },
 
   "clock": {
-    "format": "{:%H:%M}",
-    "format-alt": "{:%d/%m/%Y %H:%M}",
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰥔 {:%d/%m/%Y %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
 
   "idle_inhibitor": {
     "format": "{icon}",
-    "format-icons": { "activated": "☕", "deactivated": "○" },
+    "format-icons": { "activated": "󰅶", "deactivated": "󰾩" },
     "tooltip-format-activated": "Coffee ON - the screen stays awake",
     "tooltip-format-deactivated": "Coffee off"
   },
 
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": "muted",
-    "format-icons": { "default": ["vol", "vol", "vol"] },
+    "format-muted": "󰝟",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
-  "backlight": { "format": "light {percent}%" },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"]
+  },
 
   "battery": {
     "states": { "warning": 30, "critical": 15 },
-    "format": "bat {capacity}%",
-    "format-charging": "charging {capacity}%"
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
   },
 
   "network": {
-    "format-wifi": "{essid} {signalStrength}%",
-    "format-ethernet": "eth",
-    "format-disconnected": "offline",
+    "format-wifi": "{icon} {essid} {signalStrength}%",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-disconnected": "󰤯 offline",
+    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
     "tooltip-format": "{ipaddr}"
   },
 
