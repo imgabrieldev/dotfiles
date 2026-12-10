@@ -82,12 +82,20 @@
     # and the helper segfaults inside libnvidia-glcore, taking the whole Steam
     # window down with it. Pinning GLX to mesa keeps the UI on the AMD iGPU.
     #
+    # EGL needs pinning as well: 10_nvidia.json outranks 50_mesa.json, so GLVND
+    # hands out the NVIDIA EGL even with GLX on mesa. With only GLX pinned the
+    # crash moved rather than stopped -- out of libnvidia-glcore and into a
+    # null call in the GPU driver thread, an entry point that never resolved.
+    #
     # `nvidia-offload` exports __GLX_VENDOR_LIBRARY_NAME=nvidia itself, so
-    # games launched through it still reach the dGPU. If the helper ever
-    # crashes again, EGL is the other half to pin -- 10_nvidia.json outranks
-    # 50_mesa.json, so EGL also prefers NVIDIA by default.
+    # games launched through it still reach the dGPU for OpenGL, and Proton
+    # goes through Vulkan (VK_ICD), which neither variable touches. The one
+    # thing this gives up is a native EGL game asking for offload.
     package = pkgs.steam.override {
-      extraEnv.__GLX_VENDOR_LIBRARY_NAME = "mesa";
+      extraEnv = {
+        __GLX_VENDOR_LIBRARY_NAME = "mesa";
+        __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
+      };
     };
 
     # Streaming goes through Sunshine/Moonlight, so no ports for Remote Play.
