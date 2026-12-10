@@ -13,10 +13,13 @@ return {
     version = "*",
     ft = "markdown",
     opts = {
+      -- The active workspace follows whichever file is open, so these do not
+      -- interfere with each other.
       workspaces = {
         -- Claude's memory directory is already a vault: markdown files with
         -- [[wikilinks]] and MEMORY.md as the index.
         { name = "memory", path = "~/.claude/projects/-home-gabe/memory" },
+        { name = "notes", path = "~/notes" },
       },
 
       -- That frontmatter belongs to Claude (name / description / metadata).
