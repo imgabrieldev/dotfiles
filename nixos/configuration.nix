@@ -147,6 +147,7 @@
 
     # latex2text, which render-markdown.nvim shells out to for $math$
     python3Packages.pylatexenc
+    mermaid-cli # mmdc: Snacks.image renders mermaid blocks through it
 
     nodejs # several LazyVim LSPs and tools run on node
 
