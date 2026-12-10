@@ -145,6 +145,9 @@
     stylua
     lua-language-server
 
+    # latex2text, which render-markdown.nvim shells out to for $math$
+    python3Packages.pylatexenc
+
     nodejs # several LazyVim LSPs and tools run on node
 
     lazygit # <leader>gg
