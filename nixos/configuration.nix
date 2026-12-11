@@ -51,6 +51,15 @@
     extraGroups = [ "networkmanager" "wheel" ];
   };
 
+  security.sudo.wheelNeedsPassword = false;
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
 
@@ -105,6 +114,8 @@
 
   environment.systemPackages = with pkgs; [
     discord
+
+    efibootmgr
 
     # Zen: comes from the flake (it is not in nixpkgs). Bound to SUPER+B in Hyprland.
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
