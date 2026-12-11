@@ -1,7 +1,10 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../shared/kubectl.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -202,29 +205,6 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
-
-  # kubectl shortcuts (m93 cluster; kubeconfig in ~/.kube/config).
-  # Short resource names -- "po", "svc", "ns", "deploy" -- come from kubectl
-  # itself and need no aliases. The only missing piece is `k`.
-  environment.shellAliases = {
-    k = "kubectl";
-    kgp = "kubectl get pods -A";
-    kgn = "kubectl get nodes";
-    kd = "kubectl describe";
-    kl = "kubectl logs";
-    kex = "kubectl exec -it";
-    kaf = "kubectl apply -f";
-    kns = "kubectl config set-context --current --namespace"; # usage: kns kube-system
-  };
-
-  # BOTH lines are required for `k get po<TAB>` to complete: the first loads
-  # kubectl's completion, the second teaches bash that `k` is the same thing.
-  # Aliases do not inherit completion.
-  programs.bash.completion.enable = true;
-  programs.bash.interactiveShellInit = ''
-    source <(kubectl completion bash)
-    complete -o default -F __start_kubectl k
-  '';
 
   ##########################################################################
   # NVIDIA dGPU (GTX 1650 Mobile, TU117M, 10DE:1F91) via PRIME render offload.
